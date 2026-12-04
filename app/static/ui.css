@@ -1,81 +1,126 @@
-/* RogueDashboard 2.6 interface layer, matching RogueForge 2.6. Loaded last: component styling on top of
-   the colour tokens in styles.css. */
-:root, :root[data-theme="default"], :root[data-theme="dark"] {
-  --accent: #ff7a59; --accent-hover: #ff9478; --accent-text: #ffa78f; --violet: #a78bfa;
-  --grad: linear-gradient(135deg, #d6451f, #c2276b 55%, #6d3fd9);
-  --grad-alert: linear-gradient(135deg, #a3271d, #8f1f45 60%, #4c2a86);
-  --grad-soft: linear-gradient(135deg, rgba(255,122,89,.18), rgba(139,92,246,.14));
-  --elev: 0 1px 2px rgba(0,0,0,.25), 0 14px 34px -20px rgba(0,0,0,.65);
-  --r-lg: 18px; --r-md: 12px;
+/* RogueDashboard 2.7 interface layer. Loaded last, on top of the colour tokens in styles.css.
+
+   Design decisions for this product:
+   1. One accent, the brand clay, used flat. Status colours are only for status. No gradients, glow or glass.
+   2. Three corner radii (6 controls, 10 cards, 14 dialogs). Pills only for counts and the problem chip.
+   3. Borders group things. One shadow level, for dialogs and the editor drawer only.
+   4. Numbers are tabular and are what the eye lands on; labels stay quiet.
+   5. Three layouts on purpose: desktop (wide, dense), tablet (two columns, touch sized), phone (one column,
+      bottom-anchored sign-in, 16px fields so browsers do not zoom). */
+
+:root {
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+  --lift: 0 18px 40px -18px rgba(0, 0, 0, .55);
+  --touch: 44px;
 }
-:root[data-theme="light"] {
-  --accent: #b8431c; --accent-hover: #9c3715; --accent-text: #a33b17; --accent-ink: #ffffff; --violet: #5b34c4;
-  --grad-soft: linear-gradient(135deg, rgba(214,69,31,.12), rgba(109,63,217,.1));
-  --elev: 0 1px 2px rgba(15,26,46,.07), 0 14px 30px -22px rgba(15,26,46,.35);
-}
+:root[data-theme="light"] { --lift: 0 18px 40px -22px rgba(15, 26, 46, .4); }
 
 .rd-i { flex: none; display: block; }
-.app-shell { background: transparent; }
-.app-shell:not(.background-image) .dashboard-background {
-  background-image:
-    radial-gradient(900px 420px at 85% -10%, color-mix(in srgb, #8b5cf6 14%, transparent), transparent 70%),
-    radial-gradient(700px 380px at 15% -15%, color-mix(in srgb, #ff7a59 10%, transparent), transparent 70%);
-}
+[hidden] { display: none !important; }
 
-/* Header and controls */
-.app-shell .topbar { border-radius: var(--r-lg); box-shadow: var(--elev); }
-.app-shell .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; white-space: nowrap; transition: background .15s, border-color .15s, transform .12s, filter .15s; }
-.app-shell .button:hover:not(:disabled) { transform: translateY(-1px); }
-.app-shell .button:active:not(:disabled) { transform: none; }
-.app-shell .button.primary, .modal .button.primary, .setup-card .button.primary { background: var(--grad); border-color: transparent; color: #fff; }
-.app-shell .button.primary:hover:not(:disabled), .modal .button.primary:hover:not(:disabled), .setup-card .button.primary:hover:not(:disabled) { background: var(--grad); border-color: transparent; filter: brightness(1.1); }
-.app-shell .search-box { border-radius: 10px; }
-.app-shell .search-box > span { display: grid; place-items: center; }
-.app-shell .page-tabs { background: transparent; border: 0; padding: 0; }
-.app-shell .page-tabs button { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-md); }
-.app-shell .page-tabs button.active { background: var(--grad-soft); box-shadow: none; border-color: color-mix(in srgb, var(--accent) 28%, transparent); }
+/* Page */
+.app-shell .dashboard-background { background-image: none; }
+.app-shell { background: var(--bg); }
+.app-shell .topbar { border-radius: var(--r-lg); box-shadow: none; }
+.app-shell .button, .app-shell .search-box, .app-shell .field input, .app-shell .field select, .app-shell .field textarea { border-radius: var(--r-sm); }
+.app-shell .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; transition: background-color .12s, border-color .12s; }
+.app-shell .button:hover:not(:disabled) { transform: none; }
+.app-shell .button.primary, .modal .button.primary, .setup-card .button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 650; }
+.app-shell .button.primary:hover:not(:disabled), .modal .button.primary:hover:not(:disabled), .setup-card .button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); filter: none; }
+.app-shell .button.glass, .app-shell .search-box, .app-shell .stat-strip > div, .app-shell .service-card { backdrop-filter: none; }
+.app-shell .page-tabs { background: transparent; border: 0; padding: 0; gap: 4px; }
+.app-shell .page-tabs button { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-sm); }
+.app-shell .page-tabs button.active { background: var(--surface-strong); border-color: var(--border-bright); box-shadow: inset 0 -2px 0 var(--accent); }
 
-/* Status banner */
-.hero { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; padding: 22px 26px; border-radius: var(--r-lg); background: var(--grad); color: #fff; box-shadow: var(--elev); }
-.hero::after { content: ""; position: absolute; right: -60px; top: -110px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,.12); pointer-events: none; }
-.hero.has-issues { background: var(--grad-alert); }
-.hero h2 { margin: 0 0 4px; font-size: 1.5rem; color: #fff; }
-.hero p { margin: 0; font-size: .9rem; color: rgba(255,255,255,.92); }
-.hero button { position: relative; z-index: 1; min-height: 38px; padding: 0 16px; border: 0; border-radius: 10px; background: #fff; color: #8f1f52; font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
-.hero button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* Status line: says how things are, plainly. A coloured edge carries the state; the page is not a banner ad. */
+.hero { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 14px; padding: 14px 18px; border: 1px solid var(--border); border-left: 4px solid var(--green); border-radius: var(--r-md); background: var(--surface-strong); color: var(--text); }
+.hero.has-issues { border-left-color: var(--red); background: color-mix(in srgb, var(--red) 8%, var(--surface-strong)); }
+.hero h2 { margin: 0; font-size: 1.05rem; font-weight: 650; letter-spacing: 0; }
+.hero p { margin: 2px 0 0; color: var(--muted); font-size: .8rem; }
+.hero button { min-height: 36px; padding: 0 14px; border: 1px solid var(--border-bright); border-radius: var(--r-sm); background: transparent; color: var(--text); font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.hero button:hover { border-color: var(--accent); }
 
-/* Stat tiles */
-.app-shell .stat-strip { gap: 12px; margin-bottom: 18px; background: transparent; border: 0; padding: 0; overflow: visible; }
-.app-shell .stat-strip > div { --tone: var(--accent-text); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-strong); box-shadow: var(--elev); }
-.app-shell .stat-strip > div > span { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 11px; color: var(--tone); background: color-mix(in srgb, var(--tone) 16%, transparent); }
-.app-shell .stat-strip > div:nth-child(2), .app-shell .stat-strip > div:nth-child(5) { --tone: var(--info); }
-.app-shell .stat-strip > div:nth-child(3), .app-shell .stat-strip > div:nth-child(7) { --tone: var(--green); }
-.app-shell .stat-strip > div:nth-child(4), .app-shell .stat-strip > div:nth-child(6) { --tone: var(--violet); }
-.app-shell .stat-strip strong { font-variant-numeric: tabular-nums; }
+/* Stat tiles: values first, labels quiet, icons all one colour */
+.app-shell .stat-strip { gap: 10px; margin-bottom: 16px; background: transparent; border: 0; padding: 0; overflow: visible; }
+.app-shell .stat-strip > div { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-strong); box-shadow: none; }
+.app-shell .stat-strip > div > span { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); color: var(--muted); background: var(--surface-soft); }
+.app-shell .stat-strip strong { font-variant-numeric: tabular-nums; font-weight: 650; }
 
 /* Sections and cards */
 .app-shell .service-group { background: transparent; border: 0; box-shadow: none; }
 .app-shell .group-header { background: transparent; border: 0; box-shadow: none; padding-left: 2px; }
-.app-shell .group-title > span:first-child { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--grad-soft); color: var(--accent-text); }
-.app-shell .service-card { border-radius: var(--r-lg); box-shadow: var(--elev); transition: transform .15s, border-color .15s, background .15s; }
-.app-shell .service-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-.app-shell .service-card.is-offline { border-color: color-mix(in srgb, var(--red) 55%, transparent); }
-.app-shell .service-card.is-degraded { border-color: color-mix(in srgb, var(--amber) 50%, transparent); }
-.app-shell .service-icon { border-radius: var(--r-md); background: var(--grad-soft); }
+.app-shell .group-title > span:first-child { display: grid; place-items: center; width: 24px; height: 24px; background: none; color: var(--muted); }
+.app-shell .service-card { border-radius: var(--r-md); box-shadow: none; transition: border-color .12s, background-color .12s; }
+.app-shell .service-card:hover { transform: none; border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+.app-shell .service-card.is-offline { border-color: color-mix(in srgb, var(--red) 55%, var(--border)); }
+.app-shell .service-card.is-degraded { border-color: color-mix(in srgb, var(--amber) 55%, var(--border)); }
+.app-shell .service-icon { border-radius: var(--r-sm); background: var(--surface-2); }
 .app-shell .service-name > span { display: inline-flex; color: var(--muted); }
-.app-shell .widget-metrics > span { border-radius: 10px; }
-.app-shell .status:not(.badge).online { box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent); }
-.app-shell .status:not(.badge).offline { box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 25%, transparent); }
+.app-shell .widget-metrics > span { border-radius: var(--r-sm); }
+.app-shell .widget-metrics strong { font-variant-numeric: tabular-nums; }
 .status-chip { display: inline-flex; align-items: center; gap: 6px; }
 
-/* Dialogs and toasts */
-.modal, .setup-card { border-radius: var(--r-lg); box-shadow: 0 30px 70px -20px rgba(0,0,0,.65); }
-.toast { border-radius: var(--r-md); box-shadow: var(--elev); }
+/* Dialogs */
+.modal-backdrop { backdrop-filter: none; background: color-mix(in srgb, var(--bg) 78%, transparent); }
+.modal, .setup-card { border-radius: var(--r-lg); box-shadow: var(--lift); }
+.toast { border-radius: var(--r-sm); box-shadow: none; border: 1px solid var(--border-bright); }
 
-@media (max-width: 760px) { .hero { padding: 18px; } .hero h2 { font-size: 1.25rem; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Sign-in: a small form that works with password managers, on any device */
+.auth-modal { width: min(660px, calc(100vw - 32px)); grid-template-columns: 240px minmax(0, 1fr); border-radius: var(--r-lg); box-shadow: var(--lift); }
+.auth-visual { min-height: 0; justify-content: flex-start; gap: 14px; padding: 24px 22px; background: var(--surface-2); border-right: 1px solid var(--border); }
+.auth-visual > img { position: static; width: 56px; height: 56px; opacity: 1; object-fit: contain; border-radius: var(--r-sm); }
+.auth-visual h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.auth-visual p { font-size: .8rem; line-height: 1.5; }
+.auth-header { padding: 20px 22px 4px; border-bottom: 0; background: transparent; }
+.auth-header h2 { margin: 0; font-size: 1.15rem; }
+.auth-form { gap: 14px; padding: 12px 22px 22px; }
+.auth-form .field { gap: 6px; }
+.auth-form .field > label { color: var(--muted); font-size: .78rem; font-weight: 600; }
+.auth-form .field input { height: var(--touch); font-size: 1rem; }
+.password-row { position: relative; display: flex; }
+.password-row input { padding-right: 70px; }
+.password-row button { position: absolute; top: 4px; right: 4px; bottom: 4px; min-width: 56px; border: 0; border-radius: 4px; background: var(--surface-3); color: var(--text-2); font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; }
+.password-row button:hover { background: var(--surface-2); color: var(--text); }
+.auth-submit { min-height: var(--touch); font-size: .95rem; }
+.auth-help { margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.5; }
+.auth-form .notice.error { font-size: .8rem; }
 
-/* Phones: header actions are icon-only so they never overlap (labels stay for screen readers). */
-@media (max-width: 760px) {
-  .app-shell .topbar-actions #commands, .app-shell .topbar-actions #customise { flex: 0 0 42px; min-width: 42px; padding: 0; gap: 0; font-size: 0; }
+/* ===== Tablet (about 700 to 1099px): two columns, touch-sized controls ===== */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .app-shell .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .app-shell .card-grid .service-card { grid-column: auto !important; }
+  .app-shell .dashboard { width: calc(100% - 40px); padding-top: 20px; }
+  .app-shell .topbar-actions #commands { flex: 0 0 var(--touch); min-width: var(--touch); padding: 0; gap: 0; font-size: 0; }
 }
+
+/* ===== Touch devices of any size: comfortable targets ===== */
+@media (pointer: coarse) {
+  .app-shell .button, .app-shell .icon-button, .app-shell .page-tabs button, .app-shell .group-title, .app-shell .status-chip, .hero button, #clear-search, .rogue-theme-trigger { min-height: var(--touch); }
+  #clear-search, .app-shell .icon-button { min-width: var(--touch); }
+  .app-shell .search-box { min-height: var(--touch); }
+  .app-shell .search-box input, .app-shell .field input, .app-shell .field select, .app-shell .field textarea { font-size: 16px; }
+  .app-shell .group-title { padding-block: 6px; }
+}
+
+/* ===== Phone (under 700px): one column, no horizontal scroll, sign-in as a sheet ===== */
+@media (max-width: 699px) {
+  .app-shell .dashboard { width: calc(100% - 24px); padding-top: 12px; padding-bottom: max(24px, env(safe-area-inset-bottom)); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  .app-shell .topbar-actions #commands, .app-shell .topbar-actions #customise { flex: 0 0 var(--touch); min-width: var(--touch); padding: 0; gap: 0; font-size: 0; }
+  .app-shell .page-tabs { overflow-x: auto; scrollbar-width: none; }
+  .app-shell .page-tabs button { flex: none; }
+  .hero { padding: 12px 14px; }
+  .hero button { width: 100%; }
+  .app-shell .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-shell .stat-strip .hero-time { grid-column: 1 / -1; }
+
+  .modal-backdrop.auth-backdrop { place-items: end center; padding: 0; }
+  .auth-modal { width: 100%; max-height: 92dvh; grid-template-columns: 1fr; border-radius: var(--r-lg) var(--r-lg) 0 0; border-bottom: 0; }
+  .auth-visual { flex-direction: row; align-items: center; padding: 14px 18px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .auth-visual > img { width: 40px; height: 40px; }
+  .auth-visual p { display: none; }
+  .auth-visual h2 { margin: 0; font-size: 1rem; }
+  .auth-header { padding: 16px 18px 0; }
+  .auth-form { padding: 10px 18px max(20px, env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

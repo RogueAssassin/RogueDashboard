@@ -318,7 +318,7 @@ async function load() {
     if (bootstrap.setupRequired) renderSetup();
     else renderDashboard();
   } catch (error) {
-    app.innerHTML = `<main class="center-stage"><section class="error-card"><div class="brand-mark"><img data-rgd-brand-image src="/icons/roguedashboard-approved-128.png?v=2.6.0" alt="RogueDashboard"></div><h1>Dashboard unavailable</h1><p>${escapeHtml(error.message)}</p><button class="button primary" id="retry">Try again</button></section></main>`;
+    app.innerHTML = `<main class="center-stage"><section class="error-card"><div class="brand-mark"><img data-rgd-brand-image src="/icons/roguedashboard-approved-128.png?v=2.7.0" alt="RogueDashboard"></div><h1>Dashboard unavailable</h1><p>${escapeHtml(error.message)}</p><button class="button primary" id="retry">Try again</button></section></main>`;
     document.getElementById("retry").onclick = load;
   }
 }
@@ -327,7 +327,7 @@ function renderSetup() {
   app.innerHTML = `
     <main class="setup-shell">
       <section class="setup-card">
-        <header class="setup-brand"><div class="brand-mark"><img data-rgd-brand-image src="/icons/roguedashboard-approved-128.png?v=2.6.0" alt="RogueDashboard"></div><div><strong>RogueDashboard</strong><span>Service dashboard</span></div></header>
+        <header class="setup-brand"><div class="brand-mark"><img data-rgd-brand-image src="/icons/roguedashboard-approved-128.png?v=2.7.0" alt="RogueDashboard"></div><div><strong>RogueDashboard</strong><span>Service dashboard</span></div></header>
         <div class="setup-progress"><span class="active"></span><span class="active"></span><span class="active"></span></div>
         <form class="setup-page" id="setup-form">
           <div class="setup-icon">◆</div><p class="eyebrow">WELCOME HOME</p>
@@ -468,7 +468,7 @@ function renderDashboard() {
       <div class="dashboard-background" id="dashboard-background"></div>
       <main class="dashboard ${dashboard.meta.fullWidth ? "full-width" : ""}">
         <header class="topbar">
-          ${dashboard.meta.showHeader !== false ? `<div class="brand-block"><div class="brand-mark small"><img data-rgd-brand-image src="/icons/roguedashboard-approved-128.png?v=2.6.0" alt=""></div><div><h1>${escapeHtml(dashboard.meta.title)}</h1><p>${escapeHtml(dashboard.meta.subtitle)}</p></div></div>` : `<div></div>`}
+          ${dashboard.meta.showHeader !== false ? `<div class="brand-block"><div class="brand-mark small"><img data-rgd-brand-image src="/icons/roguedashboard-approved-128.png?v=2.7.0" alt=""></div><div><h1>${escapeHtml(dashboard.meta.title)}</h1><p>${escapeHtml(dashboard.meta.subtitle)}</p></div></div>` : `<div></div>`}
           <div class="topbar-actions">${dashboard.meta.showSearch !== false ? `<div class="search-box"><span>${rdIcon("search", 16)}</span><input id="search" placeholder="Search apps, tags, status:down…" value="${escapeHtml(state.search)}"><button id="clear-search" aria-label="Clear search">×</button></div>` : ""}<button class="button glass command-button" id="commands" title="Command palette (Ctrl+K)" aria-label="Command palette">${rdIcon("command", 15)}Ctrl K</button><button class="button glass" id="customise" title="${state.authenticated ? "Customise" : "Admin sign in"}" aria-label="${state.authenticated ? "Customise" : "Admin sign in"}">${state.authenticated ? `${rdIcon("settings", 15)}Customise` : `${rdIcon("user", 15)}Admin`}</button><div data-rogue-theme-menu></div></div>
         </header>
         ${dashboard.meta.showPageTabs !== false || state.editor ? `<nav class="page-tabs" aria-label="Dashboard pages">${(dashboard.pages || [{ id: "home", name: "Home" }]).map(page => `<button class="${page.id === state.activePage ? "active" : ""}" data-page="${escapeHtml(page.id)}">${escapeHtml(page.name)}</button>`).join("")}${state.authenticated ? `<button class="${state.editor ? "active" : ""}" id="customise-tab" type="button">${rdIcon("settings", 14)}Customise</button>` : ""}</nav>` : ""}
@@ -578,8 +578,9 @@ function updateHero() {
   const issues = counts.offline + counts.degraded;
   const online = checks.filter(current => current === "online").length;
   const widgets = [...state.widgets.values()];
-  title.textContent = issues ? `${issues} service${issues === 1 ? " needs" : "s need"} attention` : online === checks.length ? "All systems running" : "Checking your services…";
-  detail.textContent = `${online} of ${checks.length} services online` + (widgets.length ? ` · ${widgets.filter(item => item.state === "ok").length} of ${widgets.length} integrations live` : "");
+  const trouble = [counts.offline && `${counts.offline} down`, counts.degraded && `${counts.degraded} degraded`].filter(Boolean).join(", ");
+  title.textContent = issues ? `${trouble} of ${checks.length} services` : online === checks.length ? "Everything is running" : "Checking your services…";
+  detail.textContent = `${online} of ${checks.length} services online` + (widgets.length ? ` · ${widgets.filter(item => item.state === "ok").length} of ${widgets.length} integrations answering` : "");
   document.getElementById("hero").classList.toggle("has-issues", counts.offline > 0);
   action.hidden = !issues || document.getElementById("search") === null;
   action.textContent = "Show problems";
@@ -723,7 +724,7 @@ function editorMarkup() {
   return `<aside class="editor-panel">
     <header class="editor-header">
       <div class="editor-brand">
-        <img src="/icons/roguedashboard-approved-128.png?v=2.6.0" alt="">
+        <img src="/icons/roguedashboard-approved-128.png?v=2.7.0" alt="">
         <div><span class="eyebrow">LIVE CUSTOMISER</span><h2>Customise RogueDashboard</h2><p>Preview changes instantly, then save when everything looks right.</p></div>
       </div>
       <button class="icon-button" id="close-editor" aria-label="Close customiser">×</button>
@@ -1255,53 +1256,70 @@ function deleteItem() {
   state.draft.groups[groupIndex].items.splice(itemIndex, 1); closeOverlay(); renderGroupEditor(); renderGroups();
 }
 
+const LAST_USER_KEY = "rgdash.lastUser";
+function rememberedUser() { try { return localStorage.getItem(LAST_USER_KEY) || ""; } catch { return ""; } }
+function rememberUser(name) { try { localStorage.setItem(LAST_USER_KEY, name); } catch { /* private mode: nothing to keep */ } }
+
 function openLogin() {
+  const saved = rememberedUser();
   overlay.innerHTML = `<div class="modal-backdrop auth-backdrop">
-    <section class="modal auth-modal">
+    <section class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
       <div class="auth-visual">
-        <img src="/icons/roguedashboard-approved-128.png?v=2.6.0" alt="RogueDashboard">
-        <div><span class="eyebrow">ADMINISTRATION</span><h2>Welcome back</h2><p>Sign in locally to customise services, layouts and integrations.</p></div>
+        <img src="/icons/roguedashboard-approved-128.png?v=2.7.0" alt="">
+        <div><h2>RogueDashboard</h2><p>Sign in to change services, layout and integrations.</p></div>
       </div>
       <div class="auth-content">
-        <header class="modal-header auth-header"><div><span class="eyebrow">SECURE SESSION</span><h2>Administrator sign in</h2></div><button class="icon-button" id="login-close" aria-label="Close sign in">×</button></header>
-        <form class="modal-body auth-form" id="login-form">
-          <div class="auth-note"><span>●</span><div><strong>Local authentication</strong><small>Credentials are verified by RogueDashboard and are never sent to connected services.</small></div></div>
-          <label class="field"><span>Username</span><input id="login-user" value="admin" autocomplete="username" required autofocus></label>
-          <label class="field"><span>Password</span><input id="login-password" type="password" autocomplete="current-password" required></label>
-          <div class="notice error" id="login-error" hidden></div>
-          <button class="button primary full-button auth-submit" id="login-submit">Sign in to customise <span>→</span></button>
+        <header class="modal-header auth-header"><h2 id="login-title">Sign in</h2><button class="icon-button" id="login-close" type="button" aria-label="Close sign in">${rdIcon("close", 16)}</button></header>
+        <form class="modal-body auth-form" id="login-form" method="post" action="/api/auth/login" autocomplete="on">
+          <div class="field"><label for="login-user">Username</label><input id="login-user" name="username" value="${escapeHtml(saved || "admin")}" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required></div>
+          <div class="field"><label for="login-password">Password</label><div class="password-row"><input id="login-password" name="password" type="password" autocomplete="current-password" enterkeyhint="go" required><button type="button" id="login-reveal" aria-pressed="false" aria-label="Show password">Show</button></div></div>
+          <div class="notice error" id="login-error" role="alert" hidden></div>
+          <button class="button primary full-button auth-submit" id="login-submit" type="submit">Sign in</button>
+          <p class="auth-help">You stay signed in on this device, and using the dashboard keeps extending it. Your password is checked by RogueDashboard itself and is never sent to the services it monitors.</p>
         </form>
       </div>
     </section>
   </div>`;
   document.getElementById("login-close").onclick = closeOverlay;
   document.getElementById("login-form").onsubmit = login;
+  const password = document.getElementById("login-password");
+  document.getElementById("login-reveal").onclick = event => {
+    const showing = password.type === "text";
+    password.type = showing ? "password" : "text";
+    event.currentTarget.textContent = showing ? "Show" : "Hide";
+    event.currentTarget.setAttribute("aria-pressed", String(!showing));
+    event.currentTarget.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+    password.focus();
+  };
+  (saved ? password : document.getElementById("login-user")).focus();
 }
 
 async function login(event) {
   event.preventDefault();
   const button = document.getElementById("login-submit");
   const box = document.getElementById("login-error");
+  const username = document.getElementById("login-user").value.trim();
   box.hidden = true;
   button.disabled = true;
   button.textContent = "Signing in…";
   try {
     await request("/api/auth/login", {
       method: "POST",
-      body: JSON.stringify({
-        username: document.getElementById("login-user").value.trim(),
-        password: document.getElementById("login-password").value,
-      }),
+      body: JSON.stringify({ username, password: document.getElementById("login-password").value }),
     });
+    rememberUser(username);
     closeOverlay();
     await load();
     openEditor();
-    toast("Administrator session connected");
+    toast("Signed in");
   } catch (error) {
     box.textContent = error.message;
     box.hidden = false;
     button.disabled = false;
-    button.innerHTML = 'Sign in to customise <span>→</span>';
+    button.textContent = "Sign in";
+    const password = document.getElementById("login-password");
+    password.focus();
+    password.select();
   }
 }
 

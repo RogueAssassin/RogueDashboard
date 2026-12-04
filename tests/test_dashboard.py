@@ -697,6 +697,21 @@ class RogueDashboardTests(unittest.TestCase):
             self.assertEqual(database.audit_entries()[0]["action"], "docker.restart")
             self.assertEqual(database.dashboard()["meta"]["title"], "Home Lab Dashboard")
 
+    def test_session_slides_forward_once_past_half_its_life(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = dashboard_app.Database(Path(directory) / "dashboard.sqlite")
+            token, expires = database.setup("admin", "a-secure-test-password", import_homepage(self.files)["dashboard"])
+            self.assertIsNone(database.renew_session(token))  # fresh session: nothing to do
+            soon = int(time.time()) + 3600
+            with database.lock:
+                database.db.execute("UPDATE sessions SET expires_at=?", (soon,))
+                database.db.commit()
+            renewed = database.renew_session(token)
+            self.assertGreater(renewed, soon + 86400)
+            self.assertEqual(database.user_for_token(token), "admin")
+            self.assertIsNone(database.renew_session("not-a-real-token"))
+            self.assertIsNone(database.renew_session(None))
+
     def test_database_migrates_pre_v1_session_table_in_place(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "legacy.sqlite"

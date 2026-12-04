@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.0
+
+- **A plainer, more deliberate look.** The purple gradient banner, glow and blur are gone. One clay accent, flat buttons, three corner sizes, borders instead of shadows, and a status line that says "Everything is running" or what is down.
+- **Built for each device.** Desktop keeps the dense three-column layout, tablets get two columns, and phones get one column with a sign-in sheet that rises from the bottom. Touch devices get 44px targets and 16px fields so browsers do not zoom in.
+- **Sign-in that sticks.** Sessions now last 30 days (`RGDASH_SESSION_DAYS`, 1 to 90) and renew whenever you use the dashboard past the halfway point, so you stay signed in on each device. The form works with password managers and remembers your username, with a Show/Hide password button. The empty red bar under the password field is gone.
+
 ## 2.6.0
 
 - **New interface**, matching RogueForge: a status banner ("All systems running" or how many services need attention, with a **Show problems** button), one SVG icon set instead of text symbols, restyled stat tiles, sections, cards, buttons and dialogs, and a brighter accent gradient in all themes.

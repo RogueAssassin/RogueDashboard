@@ -39,6 +39,7 @@ RGDASH_PIDS_LIMIT=256
 RGDASH_BACKUP_INTERVAL_HOURS=24  # 0 disables scheduled backups (data/backups/)
 RGDASH_BACKUP_KEEP=7
 RGDASH_WATCHDOG_SECONDS=900      # exit for restart if monitoring makes no progress; 0 disables
+RGDASH_SESSION_DAYS=30           # days an administrator stays signed in per device (1 to 90); use keeps extending it
 ```
 
 Blank or invalid numeric values fall back to their defaults instead of stopping the container.

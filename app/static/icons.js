@@ -12,6 +12,7 @@
     command: '<path d="m5 7 5 5-5 5M12 19h7"/>',
     settings: '<path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11"/><circle cx="16" cy="6" r="2.5"/><circle cx="10" cy="12" r="2.5"/><circle cx="18" cy="18" r="2.5"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>',
     chevronRight: '<path d="m9 6 6 6-6 6"/>',
     external: '<path d="M7 17 17 7M9 7h8v8"/>',

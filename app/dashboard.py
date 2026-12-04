@@ -53,7 +53,7 @@ def env_int(name: str, default: int, minimum: int, maximum: int) -> int:
     return max(minimum, min(maximum, value))
 
 
-VERSION = "2.6.0"
+VERSION = "2.7.0"
 THEMES = ("system", "charcoal", "light")
 LEGACY_DARK_THEMES = ("neon", "midnight", "graphite", "ocean", "ember")
 DEFAULT_ACCENT = "#d97757"
@@ -569,6 +569,24 @@ class Database:
                     self.db.commit()
         return row[0] if row else None
 
+    def renew_session(self, token: str | None) -> int | None:
+        """Slide a signed-in session forward once it is past half its life, so regular use keeps you signed in.
+
+        Returns the new expiry (the caller re-issues the cookie) or None when nothing changed.
+        """
+        if not token:
+            return None
+        digest = hashlib.sha256(token.encode()).hexdigest()
+        now = int(time.time())
+        with self.lock:
+            row = self.db.execute("SELECT expires_at FROM sessions WHERE token_hash=? AND expires_at>?", (digest, now)).fetchone()
+            if not row or row[0] - now > SESSION_SECONDS // 2:
+                return None
+            expires = now + SESSION_SECONDS
+            self.db.execute("UPDATE sessions SET expires_at=? WHERE token_hash=?", (expires, digest))
+            self.db.commit()
+        return expires
+
     def logout(self, token: str | None) -> None:
         if not token:
             return
@@ -943,9 +961,12 @@ class Database:
         }
 
 
+SESSION_SECONDS = env_int("RGDASH_SESSION_DAYS", 30, 1, 90) * 24 * 3600
+
+
 def make_session() -> tuple[str, str, int]:
     token = secrets.token_urlsafe(32)
-    return token, hashlib.sha256(token.encode()).hexdigest(), int(time.time()) + 14 * 24 * 3600
+    return token, hashlib.sha256(token.encode()).hexdigest(), int(time.time()) + SESSION_SECONDS
 
 
 
@@ -1703,6 +1724,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             )
         elif path == "/api/bootstrap":
             username = self.username()
+            renewed = DB.renew_session(self.session_token()) if username else None
             self.json_response(
                 {
                     "version": VERSION,
@@ -1718,7 +1740,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     },
                     "serviceUrls": {"rogueRoute": ROGUEROUTE_PUBLIC_URL},
                     "assets": {"baseUrl": ASSET_BASE_URL, "iconCdn": ICON_CDN_URL, "customIcons": custom_icon_files()},
-                }
+                },
+                cookie=session_cookie(self.session_token(), renewed, self.request_is_secure()) if renewed else None,
             )
         elif path == "/api/dashboard":
             if DB.setup_required():
