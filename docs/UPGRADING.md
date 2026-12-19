@@ -23,7 +23,7 @@ cd /opt/media-server/roguedashboard
 ## Pinned release
 
 ```bash
-./update.sh 2.7.0
+./update.sh 2.8.0
 ```
 
 A leading `v` is also accepted.

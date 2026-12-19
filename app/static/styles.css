@@ -1,61 +1,58 @@
-/* RogueDashboard 2.4 clean theme (shared Rogue palette with RogueForge and RogueMediaValidator).
-   rogue-theme.js resolves Default (Rogue navy), Light, Dark or System per browser; the shell gets
+/* RogueDashboard theme (shared neutral palette with RogueForge and RogueMediaValidator).
+   rogue-theme.js resolves Default (slate), Light, Dark or System per browser; the shell gets
    theme-default, theme-light or theme-charcoal. Colours are only chosen from the top-bar theme menu.
-   One accent (clay by default); no glows, grids or aurora effects. */
+   Neutral greys and one blue accent; no glows, grids or aurora effects. */
 :root {
-  color-scheme: dark;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --accent: #d97757;
   --accent-secondary: var(--accent);
-  --accent-hover: #e08a6d;
-  --accent-text: #e8a084;
-  --accent-ink: #1f1e1d;
   --glow-strength: 0;
   --glow-opacity: 0;
   --glow-blur: 0px;
   --surface-opacity: 92%;
-  --bg: #1f1e1d;
-  --surface: rgba(38, 38, 36, .92);
-  --surface-strong: #262624;
-  --surface-soft: rgba(222, 220, 209, .05);
-  --surface-2: #2c2c2a;
-  --surface-3: #343432;
-  --field: #1b1a19;
-  --border: rgba(222, 220, 209, .12);
-  --border-bright: rgba(222, 220, 209, .22);
   --line: var(--border);
   --line-strong: var(--border-bright);
-  --text: #faf9f5;
-  --text-2: #dedcd3;
-  --muted: #b0aea5;
-  --faint: #8a8880;
-  --info: #8fb3dc;
-  --green: #7cc293;
-  --amber: #e3ae5f;
-  --red: #e8786d;
+  color-scheme: dark;
+  --accent: #4c9bf5; --accent-hover: #6cadf7; --accent-text: #80b9f9; --accent-ink: #07101d;
+  --bg: #0b0d10; --surface: #121519; --surface-strong: #121519; --surface-soft: rgba(160,170,185,.06);
+  --surface-2: #1a1e24; --surface-3: #22272f; --field: #08090c;
+  --border: rgba(160,170,185,.15); --border-bright: rgba(160,170,185,.3);
+  --text: #e7e9ed; --text-2: #c6cbd3; --muted: #959ca8; --faint: #848b97;
+  --info: #6cc5d6; --green: #5fc98a; --amber: #e3b04b; --red: #f0817a;
   --shadow: 0 1px 2px rgba(0, 0, 0, .24), 0 10px 28px -16px rgba(0, 0, 0, .45);
+}
+@media (prefers-color-scheme: light) {
+:root:not([data-theme]) {
+  color-scheme: light;
+  --accent: #1d68c4; --accent-hover: #17549f; --accent-text: #175aad; --accent-ink: #ffffff;
+  --bg: #f4f6f8; --surface: #ffffff; --surface-strong: #ffffff; --surface-soft: rgba(22,32,48,.04);
+  --surface-2: #eef1f5; --surface-3: #e3e8ee; --field: #ffffff;
+  --border: rgba(22,32,48,.13); --border-bright: rgba(22,32,48,.26);
+  --text: #18212f; --text-2: #33404f; --muted: #556274; --faint: #5f6b7d;
+  --info: #0e6a80; --green: #1a7340; --amber: #855600; --red: #b8332a;
+  --shadow: 0 1px 2px rgba(22, 32, 48, .06), 0 10px 28px -18px rgba(22, 32, 48, .2);
+}
 }
 :root[data-theme="light"], :root[data-theme="light"] .app-shell.theme-system {
   color-scheme: light;
-  --accent: #a94c2a; --accent-hover: #92401f; --accent-text: #974322; --accent-ink: #ffffff;
-  --bg: #cfd8e4; --surface: rgba(230, 235, 242, .96); --surface-strong: #e6ebf2; --surface-soft: rgba(15,26,46,.04);
-  --surface-2: #d9e0ea; --surface-3: #cbd4e0; --field: #eef2f7;
-  --border: rgba(15,26,46,.17); --border-bright: rgba(15,26,46,.3);
-  --text: #0f1a2e; --text-2: #24324a; --muted: #46536a; --faint: #535f72;
-  --info: #275a9a; --green: #22693f; --amber: #7a5009; --red: #a3322a;
-  --shadow: 0 1px 2px rgba(15, 26, 46, .06), 0 10px 28px -18px rgba(15, 26, 46, .2);
+  --accent: #1d68c4; --accent-hover: #17549f; --accent-text: #175aad; --accent-ink: #ffffff;
+  --bg: #f4f6f8; --surface: #ffffff; --surface-strong: #ffffff; --surface-soft: rgba(22,32,48,.04);
+  --surface-2: #eef1f5; --surface-3: #e3e8ee; --field: #ffffff;
+  --border: rgba(22,32,48,.13); --border-bright: rgba(22,32,48,.26);
+  --text: #18212f; --text-2: #33404f; --muted: #556274; --faint: #5f6b7d;
+  --info: #0e6a80; --green: #1a7340; --amber: #855600; --red: #b8332a;
+  --shadow: 0 1px 2px rgba(22, 32, 48, .06), 0 10px 28px -18px rgba(22, 32, 48, .2);
 }
 :root[data-theme="default"] {
   color-scheme: dark;
-  --accent: #d97757; --accent-hover: #e08a6d; --accent-text: #e8a084; --accent-ink: #1f1e1d;
-  --bg: #13203a; --surface: rgba(26, 42, 72, .92); --surface-strong: #1a2a48; --surface-soft: rgba(196, 214, 255, .05);
-  --surface-2: #213356; --surface-3: #283c63; --field: #101b31;
-  --border: rgba(196, 214, 255, .12); --border-bright: rgba(196, 214, 255, .22);
-  --text: #f4f4f5; --text-2: #dfe3ec; --muted: #a9b1c3; --faint: #7d879b;
-  --info: #8fb8f0; --green: #7cc293; --amber: #e3ae5f; --red: #e8786d;
+  --accent: #4c9bf5; --accent-hover: #6cadf7; --accent-text: #80b9f9; --accent-ink: #07101d;
+  --bg: #12161d; --surface: #1a2029; --surface-strong: #1a2029; --surface-soft: rgba(148,163,184,.06);
+  --surface-2: #222a35; --surface-3: #2b3441; --field: #0f1319;
+  --border: rgba(148,163,184,.16); --border-bright: rgba(148,163,184,.32);
+  --text: #e8ecf2; --text-2: #cbd3de; --muted: #9ba7b8; --faint: #8793a4;
+  --info: #6cc5d6; --green: #5fc98a; --amber: #e3b04b; --red: #f0817a;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -16px rgba(0, 0, 0, .5);
 }
 
@@ -71,33 +68,33 @@ a { color: inherit; }
 .app-shell { min-height: 100vh; position: relative; isolation: isolate; color: var(--text); --line: var(--border); --line-strong: var(--border-bright); --accent-secondary: var(--accent); }
 .app-shell.theme-charcoal {
   color-scheme: dark;
-  --accent: #d97757; --accent-hover: #e08a6d; --accent-text: #e8a084; --accent-ink: #1f1e1d;
-  --bg: #1f1e1d; --surface: rgba(38, 38, 36, .92); --surface-strong: #262624; --surface-soft: rgba(222, 220, 209, .05);
-  --surface-2: #2c2c2a; --surface-3: #343432; --field: #1b1a19;
-  --border: rgba(222, 220, 209, .12); --border-bright: rgba(222, 220, 209, .22);
-  --text: #faf9f5; --text-2: #dedcd3; --muted: #b0aea5; --faint: #8a8880;
-  --info: #8fb3dc; --green: #7cc293; --amber: #e3ae5f; --red: #e8786d;
+  --accent: #4c9bf5; --accent-hover: #6cadf7; --accent-text: #80b9f9; --accent-ink: #07101d;
+  --bg: #0b0d10; --surface: #121519; --surface-strong: #121519; --surface-soft: rgba(160,170,185,.06);
+  --surface-2: #1a1e24; --surface-3: #22272f; --field: #08090c;
+  --border: rgba(160,170,185,.15); --border-bright: rgba(160,170,185,.3);
+  --text: #e7e9ed; --text-2: #c6cbd3; --muted: #959ca8; --faint: #848b97;
+  --info: #6cc5d6; --green: #5fc98a; --amber: #e3b04b; --red: #f0817a;
   --shadow: 0 1px 2px rgba(0, 0, 0, .24), 0 10px 28px -16px rgba(0, 0, 0, .45);
 }
 .app-shell.theme-default {
   color-scheme: dark;
-  --accent: #d97757; --accent-hover: #e08a6d; --accent-text: #e8a084; --accent-ink: #1f1e1d;
-  --bg: #13203a; --surface: rgba(26, 42, 72, .92); --surface-strong: #1a2a48; --surface-soft: rgba(196, 214, 255, .05);
-  --surface-2: #213356; --surface-3: #283c63; --field: #101b31;
-  --border: rgba(196, 214, 255, .12); --border-bright: rgba(196, 214, 255, .22);
-  --text: #f4f4f5; --text-2: #dfe3ec; --muted: #a9b1c3; --faint: #7d879b;
-  --info: #8fb8f0; --green: #7cc293; --amber: #e3ae5f; --red: #e8786d;
+  --accent: #4c9bf5; --accent-hover: #6cadf7; --accent-text: #80b9f9; --accent-ink: #07101d;
+  --bg: #12161d; --surface: #1a2029; --surface-strong: #1a2029; --surface-soft: rgba(148,163,184,.06);
+  --surface-2: #222a35; --surface-3: #2b3441; --field: #0f1319;
+  --border: rgba(148,163,184,.16); --border-bright: rgba(148,163,184,.32);
+  --text: #e8ecf2; --text-2: #cbd3de; --muted: #9ba7b8; --faint: #8793a4;
+  --info: #6cc5d6; --green: #5fc98a; --amber: #e3b04b; --red: #f0817a;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -16px rgba(0, 0, 0, .5);
 }
 .app-shell.theme-light {
   color-scheme: light;
-  --accent: #a94c2a; --accent-hover: #92401f; --accent-text: #974322; --accent-ink: #ffffff;
-  --bg: #cfd8e4; --surface: rgba(230, 235, 242, .96); --surface-strong: #e6ebf2; --surface-soft: rgba(15,26,46,.04);
-  --surface-2: #d9e0ea; --surface-3: #cbd4e0; --field: #eef2f7;
-  --border: rgba(15,26,46,.17); --border-bright: rgba(15,26,46,.3);
-  --text: #0f1a2e; --text-2: #24324a; --muted: #46536a; --faint: #535f72;
-  --info: #275a9a; --green: #22693f; --amber: #7a5009; --red: #a3322a;
-  --shadow: 0 1px 2px rgba(15, 26, 46, .06), 0 10px 28px -18px rgba(15, 26, 46, .2);
+  --accent: #1d68c4; --accent-hover: #17549f; --accent-text: #175aad; --accent-ink: #ffffff;
+  --bg: #f4f6f8; --surface: #ffffff; --surface-strong: #ffffff; --surface-soft: rgba(22,32,48,.04);
+  --surface-2: #eef1f5; --surface-3: #e3e8ee; --field: #ffffff;
+  --border: rgba(22,32,48,.13); --border-bright: rgba(22,32,48,.26);
+  --text: #18212f; --text-2: #33404f; --muted: #556274; --faint: #5f6b7d;
+  --info: #0e6a80; --green: #1a7340; --amber: #855600; --red: #b8332a;
+  --shadow: 0 1px 2px rgba(22, 32, 48, .06), 0 10px 28px -18px rgba(22, 32, 48, .2);
 }
 
 .dashboard-background { position: fixed; inset: 0; z-index: -3; overflow: hidden; background-color: var(--bg); background-position: center; background-size: cover; }
@@ -1492,25 +1489,8 @@ select option, select optgroup { background: var(--surface-strong); color: var(-
   .app-shell .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* Chrome: the top bar uses the shared --rogue-chrome palette (navy in Default and Light, near-black in Dark). */
-.app-shell .topbar {
-  color-scheme: dark; color: var(--text);
-  --accent: #d97757; --accent-hover: #e08a6d; --accent-text: #e8a084; --accent-ink: #1f1e1d;
-  --bg: var(--rogue-chrome, #181715); --surface: var(--rogue-chrome-2, #232220); --surface-strong: var(--rogue-chrome-2, #232220); --surface-soft: var(--rogue-chrome-hover, rgba(222, 220, 209, .05));
-  --surface-2: var(--rogue-chrome-2, #2c2c2a); --surface-3: var(--rogue-chrome-3, #343432); --field: var(--rogue-chrome-field, #1b1a19);
-  --border: var(--rogue-chrome-line, rgba(222, 220, 209, .1)); --border-bright: var(--rogue-chrome-line-strong, rgba(222, 220, 209, .2));
-  --line: var(--border); --line-strong: var(--border-bright);
-  --text: var(--rogue-chrome-text, #faf9f5); --text-2: var(--rogue-chrome-text-2, #dedcd3); --muted: var(--rogue-chrome-muted, #b0aea5); --faint: var(--rogue-chrome-faint, #8a8880);
-  --info: #8fb8f0; --green: #7cc293; --amber: #e3ae5f; --red: #e8786d;
-  --rf-bg: var(--bg); --rf-surface: var(--surface-strong); --rf-surface-2: var(--surface-2); --rf-surface-3: var(--surface-3);
-  --rf-border: var(--border); --rf-border-hi: var(--border-bright); --rf-text: var(--text); --rf-muted: var(--muted);
-  --rf-purple: var(--accent); --rf-cyan: var(--info); --rf-green: var(--green);
-  --rg-panel: var(--surface-strong); --rg-panel-2: var(--surface-2); --rg-panel-3: var(--surface-3);
-  --rg-line: var(--border); --rg-line-strong: var(--border-bright);
-  --rg-purple: var(--accent); --rg-cyan: var(--info); --rg-success: var(--green);
-  background: var(--rogue-chrome, #181715); border-color: var(--border);
-
-}
+/* Chrome: the top bar follows the theme through the shared --rogue-chrome palette. */
+.app-shell .topbar { background: var(--rogue-chrome, var(--surface-strong)); border-color: var(--border); }
 .app-shell .topbar .search-box { background: var(--field); border-color: var(--border); }
 
 /* 2.5.0 status filter chips */

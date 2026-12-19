@@ -6,7 +6,7 @@
 
 **Local-first service monitoring, uptime, incidents and Discord notifications for Docker and Podman environments.**
 
-[![Release](https://img.shields.io/badge/RELEASE-2.7.0-d97757?style=for-the-badge&labelColor=45464d)](https://github.com/RogueAssassin/RogueDashboard/releases)
+[![Release](https://img.shields.io/badge/RELEASE-2.8.0-4c9bf5?style=for-the-badge&labelColor=45464d)](https://github.com/RogueAssassin/RogueDashboard/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/RogueAssassin/RogueDashboard/ci.yml?branch=main&style=for-the-badge&label=BUILD&labelColor=45464d)](https://github.com/RogueAssassin/RogueDashboard/actions/workflows/ci.yml?query=branch%3Amain)
 ![Engine](https://img.shields.io/badge/ENGINE-DOCKER%20%7C%20PODMAN-00cbe6?style=for-the-badge&labelColor=45464d)
 ![Platform](https://img.shields.io/badge/PLATFORM-AMD64%20%7C%20ARM64-42d6a4?style=for-the-badge&labelColor=45464d)
@@ -45,7 +45,7 @@ The layout adapts to the device: three columns on a desktop, two on a tablet, on
 - a status line that says whether everything is running, with a one-click filter to the problems when it is not
 - layouts for desktop, tablet and phone, and sign-in that stays signed in per device (30 days, renewed by use)
 - instant search, `status:down` filtering, a problem chip and an issue count in the browser tab title
-- Default (Rogue navy), Light, Dark and System themes, shared with RogueForge and RogueMediaValidator
+- Default (slate), Light, Dark and System themes, shared with RogueForge and RogueMediaValidator
 - native media-service and Rogue ecosystem integrations
 - one `compose.yaml` for Docker and Podman
 - read-only root filesystem, dropped capabilities and no engine socket
@@ -173,7 +173,7 @@ When something is down or degraded, a red or amber chip appears above the cards;
 
 ## Themes
 
-The theme button at the top right switches between **Default** (Rogue navy), **Light**, **Dark** and **System** (follows the device's light or dark setting). The choice is saved per browser. RogueDashboard, RogueForge and RogueMediaValidator share the same menu and palette, with one warm clay accent.
+The theme button at the top right switches between **Default** (slate), **Light**, **Dark** and **System** (follows the device's light or dark setting). The choice is saved per browser. RogueDashboard, RogueForge and RogueMediaValidator share the same menu and palette, with one blue accent.
 
 ## Persistent files
 
@@ -225,7 +225,7 @@ cd /opt/media-server/roguedashboard
 ./update.sh testing
 
 # Pinned release
-./update.sh 2.7.0
+./update.sh 2.8.0
 ```
 
 The updater detects Docker or Podman, preserves your existing `.env`, `data/` and `custom/`, takes a consistent database backup and backs up deployment files, pulls the requested image **before** changing any configuration, recreates the container and verifies the health endpoint. If the new version does not become healthy it automatically rolls back to the image that was running. Keep local compose customisations in `compose.override.yaml` so updates never overwrite them.

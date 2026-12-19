@@ -53,10 +53,12 @@ def env_int(name: str, default: int, minimum: int, maximum: int) -> int:
     return max(minimum, min(maximum, value))
 
 
-VERSION = "2.7.0"
+VERSION = "2.8.0"
 THEMES = ("system", "charcoal", "light")
 LEGACY_DARK_THEMES = ("neon", "midnight", "graphite", "ocean", "ember")
-DEFAULT_ACCENT = "#d97757"
+DEFAULT_ACCENT = "#4c9bf5"
+# Former default, saved in existing dashboards; moved to the current one on load.
+RETIRED_ACCENTS = ("#d97757",)
 integrations.USER_AGENT = f"RogueDashboard/{VERSION}"
 PORT = env_int("PORT", 8080, 1, 65535)
 DATA_DIR = Path(os.environ.get("DATA_DIR", "/data"))
@@ -170,7 +172,7 @@ def validate_dashboard(raw: Any) -> dict[str, Any]:
     else:
         theme = "system"
     accent = text(raw_meta.get("accent"), 7, DEFAULT_ACCENT)
-    if legacy_appearance or not re.fullmatch(r"#[0-9a-fA-F]{6}", accent):
+    if legacy_appearance or accent.lower() in RETIRED_ACCENTS or not re.fullmatch(r"#[0-9a-fA-F]{6}", accent):
         accent = DEFAULT_ACCENT
     accent = accent.lower()
     background_mode = raw_meta.get("backgroundMode")

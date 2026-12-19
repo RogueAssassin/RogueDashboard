@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.0
+
+- **Neutral theme, matching RogueForge 2.8.0.** Neutral greys and one blue accent replace navy, warm paper and terracotta in Default, Light, Dark and System.
+- Light has a white top bar that follows the theme.
+- Saved dashboards using the old clay accent move to the new blue automatically.
+
 ## 2.7.0
 
 - **A plainer, more deliberate look.** The purple gradient banner, glow and blur are gone. One clay accent, flat buttons, three corner sizes, borders instead of shadows, and a status line that says "Everything is running" or what is down.

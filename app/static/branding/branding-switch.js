@@ -1,9 +1,9 @@
 (()=> {
   "use strict";
   const variants = {
-    base: "/icons/roguedashboard-approved-128.png?v=2.7.0",
-    dark: "/icons/roguedashboard-approved-128.png?v=2.7.0",
-    light: "/icons/roguedashboard-approved-128.png?v=2.7.0",
+    base: "/icons/roguedashboard-approved-128.png?v=2.8.0",
+    dark: "/icons/roguedashboard-approved-128.png?v=2.8.0",
+    light: "/icons/roguedashboard-approved-128.png?v=2.8.0",
   };
 
   function preferredVariant() {

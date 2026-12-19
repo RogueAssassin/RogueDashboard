@@ -437,6 +437,11 @@ class RogueDashboardTests(unittest.TestCase):
             else:
                 os.environ["RGDASH_RADARR_KEY"] = previous
 
+    def test_retired_clay_accent_moves_to_current_default(self):
+        current = import_homepage(self.files)["dashboard"]
+        current["meta"]["accent"] = "#D97757"
+        self.assertEqual(dashboard_app.validate_dashboard(current)["meta"]["accent"], dashboard_app.DEFAULT_ACCENT)
+
     def test_v24_appearance_migrates_neon_presets_to_clean_themes(self):
         base = import_homepage(self.files)["dashboard"]
         for stored, expected in (("neon", "charcoal"), ("ocean", "charcoal"), ("light", "light"), ("bogus", "system")):

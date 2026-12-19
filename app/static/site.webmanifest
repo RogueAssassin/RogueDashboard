@@ -3,13 +3,13 @@
   "short_name": "RogueDashboard",
   "icons": [
     {
-      "src": "/icons/roguedashboard-approved-128.png?v=2.7.0",
+      "src": "/icons/roguedashboard-approved-128.png?v=2.8.0",
       "sizes": "128x128",
       "type": "image/png",
       "purpose": "any maskable"
     }
   ],
-  "theme_color": "#1f1e1d",
-  "background_color": "#1f1e1d",
+  "theme_color": "#12161d",
+  "background_color": "#12161d",
   "display": "standalone"
 }

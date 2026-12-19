@@ -1,7 +1,7 @@
-/* RogueDashboard 2.7 interface layer. Loaded last, on top of the colour tokens in styles.css.
+/* RogueDashboard 2.8 interface layer. Loaded last, on top of the colour tokens in styles.css.
 
    Design decisions for this product:
-   1. One accent, the brand clay, used flat. Status colours are only for status. No gradients, glow or glass.
+   1. One accent, the shared blue, used flat. Status colours are only for status. No gradients, glow or glass.
    2. Three corner radii (6 controls, 10 cards, 14 dialogs). Pills only for counts and the problem chip.
    3. Borders group things. One shadow level, for dialogs and the editor drawer only.
    4. Numbers are tabular and are what the eye lands on; labels stay quiet.
@@ -13,7 +13,7 @@
   --lift: 0 18px 40px -18px rgba(0, 0, 0, .55);
   --touch: 44px;
 }
-:root[data-theme="light"] { --lift: 0 18px 40px -22px rgba(15, 26, 46, .4); }
+:root[data-theme="light"] { --lift: 0 18px 40px -22px rgba(22, 32, 48, .4); }
 
 .rd-i { flex: none; display: block; }
 [hidden] { display: none !important; }
